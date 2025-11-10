@@ -84,6 +84,7 @@ class Practice
         Console.WriteLine("Barn och tonåringar: 80 kronor.");
         Console.WriteLine("Vuxna: 120 kronor.");
         Console.WriteLine("Pensionärer: 90 kronor.");
+        Console.WriteLine("Gratis för barn under 5 år och pensionärer över 100 år.");
         int members = GetIntInput("Hur många ingår i sällskapet?");
         int total_cost = 0;
         for (int i = 0; i < members; i++)
@@ -99,7 +100,7 @@ class Practice
         int age = GetIntInput("Hur gammal är köparen?");
         if (age < 0)
         {
-            Console.WriteLine("Svara endast i år tack!\n");
+            Console.WriteLine("Endast de som är födda kan gå på bio!\n");
             goto Start;
         }
         else
@@ -110,7 +111,8 @@ class Practice
 
     private static int TicketPrice(int age)
     {
-        if (age < 20) return 80;
+        if (age < 5 || age > 99) return 0;
+        else if (age < 20) return 80;
         else if (age > 64) return 90;
         else return 120;
     }
@@ -118,7 +120,7 @@ class Practice
     private static void Repeat()
     {
         string input = GetStringInput("Skriv det du vill upprepa.");
-        for (int i = 0; i < 10; i++) Console.Write(input);
+        for (int i = 0; i < 10; i++) Console.Write(input + ", ");
         Console.WriteLine("");
     }
 
@@ -132,6 +134,6 @@ class Practice
             Console.WriteLine("Du måste skriva minst tre ord!\n");
             goto Start;
         }
-        else Console.WriteLine("Det tredje ordet är " + words[2]);
+        else Console.WriteLine("Det tredje ordet är " + words[2] + ".");
     }
 }
